@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brothers Notebook to Success</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme: light dark;}
+body{font-family: system-ui, sans-serif; margin:0; max-width:650px; margin:auto;}
+header{position:sticky; top:0; display:flex; align-items:center; padding:14px 16px; background:Canvas; border-bottom:1px solid #888; z-index:10;}
+header h1{font-size:18px; margin:0; line-height:1.2; flex:1;}
+#menuBtn{font-size:30px; background:none; border:none; cursor:pointer; padding:4px 4px; margin-left:auto; min-width:48px; text-align:right;}
+#menu{position:fixed; top:60px; right:12px; background:Canvas; border:1px solid #888; border-radius:14px; padding:10px; display:none; z-index:20; width:230px;}
+#menu a{display:block; padding:12px; text-decoration:none; color:inherit; font-weight:bold; border-bottom:1px solid #555;}
+.wrap{padding:16px;}
+.card{border:1px solid #888; border-radius:16px; padding:16px; margin:16px 0;}
+input, textarea{width:100%; padding:12px; margin:8px 0; border-radius:10px; border:1px solid #888; font-size:16px; background:transparent; color:inherit; box-sizing:border-box;}
+button{width:100%; padding:14px; border-radius:12px; border:1px solid #888; font-size:17px; font-weight:bold; margin:6px 0; background:Canvas; color:inherit; cursor:pointer;}
+button.primary{background:#111; color:#fff;}
+@media (prefers-color-scheme: dark){ button.primary{background:#fff; color:#000;} }
+.small{font-size:13px; opacity:0.85;}
+</style>
+</head>
+<body>
+<header>
+<h1>Brothers Notebook<br><span style="font-size:13px; opacity:0.8">BK - Brother's Keeper</span></h1>
+<button id="menuBtn" type="button">☰</button>
+</header>
+<div id="menu">
+<a href="#welcome">🏠 Welcome</a>
+<a href="#truth">1. Truth</a>
+<a href="#m1">2. Month 1 - CUT</a>
+<a href="#m2">3. Month 2 - CONSTRUCTION</a>
+<a href="#night">4. Night Review</a>
+<a href="#weekly">5. Weekly Review</a>
+<a href="#monthly">6. Monthly Check-in</a>
+<a href="#diary">📖 My Diary</a>
+</div>
+<div class="wrap">
+<div class="card" id="welcome">
+<h2>Welcome Brother. Read This First.</h2>
+<p><b>You are not alone. You are a Brother's Keeper now.</b></p>
+<p>This notebook is for brothers going through the same loop - smoking, spending, following friends, starting and stopping, feeling stuck.</p>
+<h3>Your Journey</h3>
+<p><b>1. TRUTH</b> - Face yourself honestly. Where you are, where you should be, what keeps pulling you back.</p>
+<p><b>2. CUT</b> - Cut ONE thing draining you.</p>
+<p><b>3. CONSTRUCTION</b> - Build a new daily system. Morning, Night, 3 things you never break.</p>
+<p><b>4. ACCOUNTABILITY</b> - Every night review yourself. Did you relapse? What caused it?</p>
+<p><b>5. CHECK-IN</b> - Every month ask: Is this helping my long-term plan? If not, why?</p>
+<h3>Challenges You Will Face</h3>
+<p>Boredom alone. Friends calling you back. Money coming and you want to spend it. Stress. People laughing at you for changing. Cravings at night.</p>
+<h3>What You Will Achieve After</h3>
+<p>Clear mind. Money staying in your pocket. A skill that pays you. A body you respect. Family trusting you again.</p>
+<h3>Tips To Overcome Every Obstacle</h3>
+<p><b>1. Bored:</b> Do your 1 task immediately.</p>
+<p><b>2. Friends call:</b> Say: I am busy today, I have a task.</p>
+<p><b>3. Money comes:</b> Save first, spend later.</p>
+<p><b>4. Craving:</b> Water, cold shower, 100 pushups, call a brother. Wait 15 mins.</p>
+<p><b>5. Relapse:</b> Do not hide it. Write it in Night Review.</p>
+<p><b>6. Want to quit:</b> Read your TRUTH again.</p>
+<p class="small">Scroll down to start. No slides. Just scroll.</p>
+</div>
+<div class="card" id="truth">
+<h2>1. TRUTH</h2>
+<p class="small">1. WHERE AM I? Your real life today.</p>
+<textarea id="t1" placeholder="Where am I?"></textarea>
+<p class="small">2. WHERE SHOULD I BE? In 90 days.</p>
+<textarea id="t2" placeholder="Where should I be?"></textarea>
+<p class="small">3. WHAT HAPPENED? What pattern pulls you back?</p>
+<textarea id="t3" placeholder="What happened?"></textarea>
+<button class="primary" type="button" id="saveTruth">Save Truth</button>
+</div>
+<div class="card" id="m1">
+<h2>2. MONTH 1 - CUT</h2>
+<input id="m1a" placeholder="I will STOP:">
+<input id="m1b" placeholder="My 1 task per day:">
+<input id="m1c" placeholder="Reminder time 18:30">
+<button class="primary" type="button" id="saveM1">Save Month 1</button>
+</div>
+<div class="card" id="m2">
+<h2>3. MONTH 2 - CONSTRUCTION</h2>
+<input id="m2a" placeholder="Morning routine:">
+<input id="m2b" placeholder="Night routine:">
+<input id="m2c" placeholder="Non-negotiable 1:">
+<input id="m2d" placeholder="Non-negotiable 2:">
+<input id="m2e" placeholder="Non-negotiable 3:">
+<button class="primary" type="button" id="saveM2">Save Month 2</button>
+</div>
+<div class="card" id="night">
+<h2>4. NIGHT REVIEW</h2>
+<input id="n1" placeholder="Did you do your task? yes/no">
+<input id="n2" placeholder="Relapse? yes/no">
+<textarea id="n3" placeholder="If relapse, what caused it? If no, what went well?"></textarea>
+<textarea id="n4" placeholder="Tomorrow I will:"></textarea>
+<button class="primary" type="button" id="saveNight">Save Night Review</button>
+</div>
+<div class="card" id="weekly">
+<h2>5. WEEKLY REVIEW - Sunday</h2>
+<input id="w1" placeholder="Task days out of 7">
+<input id="w2" placeholder="Relapses this week">
+<textarea id="w3" placeholder="What WORKED?"></textarea>
+<textarea id="w4" placeholder="What FAILED?"></textarea>
+<textarea id="w5" placeholder="What will you fix next week?"></textarea>
+<button class="primary" type="button" id="saveWeekly">Save Weekly</button>
+</div>
+<div class="card" id="monthly">
+<h2>6. MONTHLY CHECK-IN</h2>
+<input id="mo1" placeholder="Is it helping? yes/no">
+<textarea id="mo2" placeholder="If NO: A=not truthful, B=something else holding me, C=plan wrong. Which? Real problem?"></textarea>
+<textarea id="mo3" placeholder="If YES: My progress? Next month goal?"></textarea>
+<button class="primary" type="button" id="saveMonthly">Save Monthly</button>
+</div>
+<div class="card" id="diary">
+<h2>📖 My Diary - Private</h2>
+<div id="lockBox">
+<p><b>How do you want to lock your diary?</b></p>
+<p class="small">Choose one. Only you can open it.</p>
+<button type="button" id="btnPin">🔢 Create PIN (4-6 numbers)</button>
+<button type="button" id="btnPass">🔑 Create Password</button>
+<button type="button" id="btnBio">👆 Use Phone Lock / Fingerprint / Face</button>
+<p class="small" id="pinMsg"></p>
+<div id="setupBox" style="display:none;">
+<input id="pinInput" type="password" placeholder="Create PIN / Password">
+<input id="pinInput2" type="password" placeholder="Confirm PIN / Password">
+<button class="primary" type="button" id="btnSaveLock">Save Lock & Open Diary</button>
+</div>
+<div id="unlockBox" style="display:none;">
+<input id="unlockInput" type="password" placeholder="Enter your PIN / Password">
+<button class="primary" type="button" id="btnUnlock">Unlock Diary</button>
+<button type="button" id="btnBioUnlock" style="display:none;">👆 Unlock with Fingerprint / Face</button>
+<button type="button" id="btnReset">Forgot? Reset Lock (diary stays)</button>
+</div>
+</div>
+<div id="diaryContent" style="display:none;">
+<p class="small">🔒 Locked. Only you can see this.</p>
+<div id="list"></div>
+<button type="button" id="btnLockAgain">Lock Diary Again</button>
+<p class="small">Your diary is saved only on this phone. No Clear All - to protect your history.</p>
+</div>
+</div>
+</div>
+<script>
+function v(id){ return document.getElementById(id).value; }
+function saveData(title, text){
+  var a = JSON.parse(localStorage.getItem('bns') || '[]');
+  a.push({date: new Date().toLocaleString(), title: title, text: text});
+  localStorage.setItem('bns', JSON.stringify(a));
+  alert('Saved! ' + title);
+  render();
+}
+function render(){
+  var a = JSON.parse(localStorage.getItem('bns') || '[]');
+  var html = '';
+  for(var i=0;i<a.length;i++){ html += '<div style="border-top:1px solid #888;padding:10px 0"><b>'+a[i].date+' - '+a[i].title+'</b><br>'+a[i].text+'</div>'; }
+  document.getElementById('list').innerHTML = html || 'No diary yet.';
+}
+document.getElementById('menuBtn').addEventListener('click', function(){
+  var m = document.getElementById('menu');
+  m.style.display = (m.style.display === 'block' ? 'none' : 'block');
+});
+var links = document.querySelectorAll('#menu a');
+for(var i=0;i<links.length;i++){ links[i].addEventListener('click', function(){ document.getElementById('menu').style.display='none'; }); }
+document.getElementById('saveTruth').addEventListener('click', function(){ saveData('TRUTH', 'WHERE AM I? '+v('t1')+' | WHERE SHOULD I BE? '+v('t2')+' | WHAT HAPPENED? '+v('t3')); });
+document.getElementById('saveM1').addEventListener('click', function(){ saveData('MONTH 1 - CUT', 'STOP: '+v('m1a')+' | TASK: '+v('m1b')+' | REMINDER: '+v('m1c')); });
+document.getElementById('saveM2').addEventListener('click', function(){ saveData('MONTH 2 - CONSTRUCTION', 'Morning: '+v('m2a')+' | Night: '+v('m2b')+' | 1. '+v('m2c')+' 2. '+v('m2d')+' 3. '+v('m2e')); });
+document.getElementById('saveNight').addEventListener('click', function(){ saveData('NIGHT REVIEW', 'Task: '+v('n1')+' | Relapse: '+v('n2')+' | Cause/Win: '+v('n3')+' | Tomorrow: '+v('n4')); });
+document.getElementById('saveWeekly').addEventListener('click', function(){ saveData('WEEKLY REVIEW', 'Days: '+v('w1')+'/7 | Relapses: '+v('w2')+' | Worked: '+v('w3')+' | Failed: '+v('w4')+' | Fix: '+v('w5')); });
+document.getElementById('saveMonthly').addEventListener('click', function(){ saveData('MONTHLY CHECK-IN', 'Helping? '+v('mo1')+' | Reason: '+v('mo2')+' | Progress: '+v('mo3')); });
+var lockType = '';
+function showSetup(type){
+  lockType = type;
+  document.getElementById('setupBox').style.display='block';
+  document.getElementById('unlockBox').style.display='none';
+  if(type==='pin'){ document.getElementById('pinMsg').innerText='You chose PIN. Create 4-6 numbers.'; }
+  if(type==='password'){ document.getElementById('pinMsg').innerText='You chose Password. Use letters + numbers you will remember.'; }
+}
+document.getElementById('btnPin').addEventListener('click', function(){ showSetup('pin'); });
+document.getElementById('btnPass').addEventListener('click', function(){ showSetup('password'); });
+document.getElementById('btnBio').addEventListener('click', function(){
+  if(window.PublicKeyCredential){
+    document.getElementById('pinMsg').innerText='Trying your fingerprint / face...';
+    tryBio(true);
+  } else {
+    document.getElementById('pinMsg').innerText='Biometric not supported on this browser. Choose PIN or Password.';
+  }
+});
+document.getElementById('btnSaveLock').addEventListener('click', function(){
+  var a = v('pinInput'); var b = v('pinInput2');
+  if(a.length < 4){ document.getElementById('pinMsg').innerText='Too short. 4+ characters.'; return; }
+  if(a !== b){ document.getElementById('pinMsg').innerText='They do not match. Type same twice.'; return; }
+  localStorage.setItem('bns_lock_type', lockType);
+  localStorage.setItem('bns_pin', a);
+  document.getElementById('pinMsg').innerText='Lock saved!';
+  openDiary();
+});
+document.getElementById('btnUnlock').addEventListener('click', function(){
+  var type = localStorage.getItem('bns_lock_type');
+  if(type==='biometric'){ tryBio(false); return; }
+  if(v('unlockInput') === localStorage.getItem('bns_pin')){ openDiary(); }
+  else { document.getElementById('pinMsg').innerText='Wrong PIN / Password. Try again.'; }
+});
+document.getElementById('btnBioUnlock').addEventListener('click', function(){ tryBio(false); });
+document.getElementById('btnReset').addEventListener('click', function(){
+  if(confirm('Reset lock? Your diary stays. You will choose a new lock.')){ localStorage.removeItem('bns_lock_type'); localStorage.removeItem('bns_pin'); location.reload(); }
+});
+document.getElementById('btnLockAgain').addEventListener('click', function(){
+  document.getElementById('lockBox').style.display='block';
+  document.getElementById('diaryContent').style.display='none';
+  setupLockUI();
+});
+function openDiary(){
+  document.getElementById('lockBox').style.display='none';
+  document.getElementById('diaryContent').style.display='block';
+  render();
+}
+function setupLockUI(){
+  var type = localStorage.getItem('bns_lock_type');
+  if(type==='pin' || type==='password'){
+    document.getElementById('setupBox').style.display='none';
+    document.getElementById('unlockBox').style.display='block';
+    document.getElementById('btnBioUnlock').style.display='none';
+    document.getElementById('pinMsg').innerText='Enter your '+type+' to unlock.';
+  } else if(type==='biometric'){
+    document.getElementById('setupBox').style.display='none';
+    document.getElementById('unlockBox').style.display='block';
+    document.getElementById('btnBioUnlock').style.display='block';
+    document.getElementById('pinMsg').innerText='Tap Fingerprint / Face to unlock.';
+  } else {
+    document.getElementById('setupBox').style.display='none';
+    document.getElementById('unlockBox').style.display='none';
+  }
+}
+async function tryBio(isSetup){
+  try{
+    if(isSetup){
+      var cred = await navigator.credentials.create({publicKey:{challenge:new Uint8Array(32), rp:{name:'Brothers Notebook'}, user:{id:new Uint8Array(16), name:'brother', displayName:'Brother'}, pubKeyCredParams:[{alg:-7, type:'public-key'}], authenticatorSelection:{authenticatorAttachment:'platform', userVerification:'required'}, timeout:60000}});
+      if(cred){ localStorage.setItem('bns_lock_type','biometric'); document.getElementById('pinMsg').innerText='Fingerprint / Face set!'; openDiary(); }
+    } else {
+      var cred2 = await navigator.credentials.get({publicKey:{challenge:new Uint8Array(32), userVerification:'required'}, timeout:60000});
+      if(cred2){ openDiary(); }
+    }
+  } catch(e){
+    document.getElementById('pinMsg').innerText='Biometric cancelled or not available. Choose PIN or Password instead.';
+  }
+}
+setupLockUI();
+render();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+</script>
+</body>
+</html>
