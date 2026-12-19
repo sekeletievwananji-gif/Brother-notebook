@@ -21,8 +21,175 @@ button.primary{background:#111; color:#fff;}
 @media (prefers-color-scheme: dark){ button.primary{background:#fff; color:#000;} }
 .small{font-size:13px; opacity:0.85;}
 </style>
-</head>
+<style>#features{display:none} </style></head>
 <body>
+<!-- BOOK COVER + ICON NAVIGATION + HEALING SOUND -->
+<style>
+#bookCover{background:linear-gradient(180deg,#000,#1a1a2e);color:#fff;padding:24px 16px;border-radius:16px;text-align:center;margin-bottom:16px}
+#bookCover h1{font-size:28px;margin:8px 0}
+#bookCover p{opacity:0.85}
+.bookGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.bookCard{background:#fff;color:#000;border-radius:14px;padding:16px 8px;cursor:pointer}
+.bookCard span{font-size:32px;display:block}
+.bookCard b{font-size:14px}
+.bookCard small{opacity:0.7;font-size:11px}
+#healBar{background:#111;color:#fff;padding:12px;border-radius:12px;margin:12px 0;display:flex;align-items:center;gap:10px;justify-content:space-between}
+#healBar button{background:#fff;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
+</style>
+
+<div id="bookCover">
+  <div style="font-size:48px">📓</div>
+  <h1>Brothers Notebook<br>To Success</h1>
+  <p><b>BK - Brother's Keeper</b><br>Truth • Cut • Build • Accountability • Check-in</p>
+  <p style="font-size:13px">Tap a chapter below to open it. Like turning a page in a book.</p>
+
+  <div id="healBar">
+    <span>🎵 Healing Sound</span>
+    <input type="range" id="healVol" min="0" max="100" value="60" style="width:90px" onchange="setHealVol(this.value)">
+    <button id="healBtn" onclick="toggleHeal()">▶️ Play Healing</button>
+  </div>
+  <label style="font-size:12px;opacity:0.8">Or choose your own healing song:
+    <input type="file" id="healFile" accept="audio/*" style="margin-top:6px">
+  </label>
+  <audio id="healAudio" loop preload="auto"></audio>
+
+  <div class="bookGrid">
+    <div class="bookCard" onclick="openChapter('welcome')"><span>🏠</span><b>Welcome</b><br><small>Start Here</small></div>
+    <div class="bookCard" onclick="openChapter('truth')"><span>💡</span><b>Truth</b><br><small>Ch.1 - Face Yourself</small></div>
+    <div class="bookCard" onclick="openChapter('month1')"><span>✂️</span><b>Month 1 - CUT</b><br><small>Ch.2 - Cut One Thing</small></div>
+    <div class="bookCard" onclick="openChapter('month2')"><span>🏗️</span><b>Month 2</b><br><small>Ch.3 - Construction</small></div>
+    <div class="bookCard" onclick="openChapter('night')"><span>🌙</span><b>Night Review</b><br><small>Ch.4 - Daily</small></div>
+    <div class="bookCard" onclick="openChapter('weekly')"><span>📅</span><b>Weekly Review</b><br><small>Ch.4 - Sunday</small></div>
+    <div class="bookCard" onclick="openChapter('monthly')"><span>🔄</span><b>Monthly Check-in</b><br><small>Ch.5 - Long-term</small></div>
+    <div class="bookCard" onclick="openSettings()"><span>⚙️</span><b>Settings</b><br><small>Alarm • Streak • Diary</small></div>
+  </div>
+  <p style="font-size:12px;margin-top:14px">📖 Scroll down to read the Introduction, or tap a chapter above.</p>
+</div>
+
+<script>
+let healAudio = document.getElementById('healAudio');
+let healPlaying = false;
+let healCtx = null;
+
+// Built-in healing pad - soft emotional tone if no file chosen
+function startBuiltInHeal(){
+  if(healCtx) { healCtx.resume(); return; }
+  healCtx = new (window.AudioContext||window.webkitAudioContext)();
+  // 2 soft oscillators - calm pad
+  [220, 277.18, 329.63].forEach(function(freq, i){
+    let o = healCtx.createOscillator();
+    let g = healCtx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.value = 0.05;
+    // slow breathing swell
+    let lfo = healCtx.createOscillator();
+    let lfoG = healCtx.createGain();
+    lfo.frequency.value = 0.1 + i*0.03;
+    lfoG.gain.value = 0.02;
+    lfo.connect(lfoG); lfoG.connect(g.gain);
+    o.connect(g); g.connect(healCtx.destination);
+    o.start(); lfo.start();
+  });
+}
+function stopBuiltInHeal(){ if(healCtx){ healCtx.close(); healCtx=null; } }
+
+function toggleHeal(){
+  let btn = document.getElementById('healBtn');
+  if(!healPlaying){
+    if(healAudio.src){
+      healAudio.play();
+    } else {
+      startBuiltInHeal();
+    }
+    healPlaying = true;
+    btn.innerText = '⏸️ Pause Healing';
+  } else {
+    healAudio.pause();
+    stopBuiltInHeal();
+    healPlaying = false;
+    btn.innerText = '▶️ Play Healing';
+  }
+}
+function setHealVol(v){
+  healAudio.volume = v/100;
+}
+document.getElementById('healFile').addEventListener('change', function(e){
+  let f = e.target.files[0]; if(!f) return;
+  let reader = new FileReader();
+  reader.onload = function(){
+    healAudio.src = reader.result;
+    localStorage.setItem('bk_heal_name', f.name);
+    alert('Healing song saved: ' + f.name + ' - Tap Play Healing');
+    // auto play after choosing
+    if(!healPlaying) toggleHeal();
+  };
+  reader.readAsDataURL(f);
+});
+function openChapter(name){
+  // Close menu if open
+  var m=document.getElementById('menu'); if(m) m.style.display='none';
+  // Hide features if open
+  var f=document.getElementById('features'); if(f) f.style.display='none';
+  // Map chapter to section IDs - scroll to it
+  let map = {welcome:'welcome', truth:'truth', month1:'month1', month2:'month2', night:'night', weekly:'weekly', monthly:'monthly'};
+  let targetId = map[name] || name;
+  let el = document.getElementById(targetId);
+  if(!el){
+    // fallback: find heading containing name
+    let heads = document.querySelectorAll('h2,h3');
+    for(let h of heads){ if(h.textContent.toLowerCase().includes(name)){ el=h; break; } }
+  }
+  if(el) el.scrollIntoView({behavior:'smooth'});
+  else window.scrollTo({top:0, behavior:'smooth'});
+  // Auto-start healing sound when opening a chapter (needs user tap - this IS a tap, so allowed)
+  if(!healPlaying) toggleHeal();
+}
+</script>
+
+
+
+<script>
+
+function closeMenu(){
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('bkOverlay').style.display = 'none';
+}
+function goSection(id){
+  closeMenu();
+  // hide all main cards first, show only chosen
+  let feat = document.getElementById('features');
+  let welcome = document.getElementById('welcome');
+  if(id === 'features'){
+    if(feat) feat.style.display = 'block';
+    if(welcome) welcome.style.display = 'none';
+    setTimeout(()=>{ feat.scrollIntoView({behavior:'smooth'}); }, 50);
+  } else {
+    if(feat) feat.style.display = 'none';
+    if(welcome) welcome.style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  // if app has other main sections, keep them visible after - we only hide features/welcome toggle
+  if(typeof renderDiary === 'function') renderDiary();
+  if(typeof calcStreak === 'function') calcStreak();
+}
+// Close menu when user starts scrolling
+let lastScrollY = window.scrollY;
+window.addEventListener('scroll', function(){
+  let m = document.getElementById('menu');
+  if(m && m.style.display === 'block'){
+    closeMenu();
+  }
+}, {passive:true});
+// Close menu when tapping anywhere else
+document.addEventListener('click', function(e){
+  let m = document.getElementById('menu');
+  let btn = document.getElementById('menuBtn');
+  if(m && m.style.display === 'block' && !m.contains(e.target) && e.target !== btn){
+    closeMenu();
+  }
+});
+</script>
+
 <header>
 <h1>Brothers Notebook<br><span style="font-size:13px; opacity:0.8">BK - Brother's Keeper</span></h1>
 <button id="menuBtn" type="button">☰</button>
@@ -36,6 +203,7 @@ button.primary{background:#111; color:#fff;}
 <a href="#weekly">5. Weekly Review</a>
 <a href="#monthly">6. Monthly Check-in</a>
 <a href="#diary">📖 My Diary</a>
+<a href="#settings" onclick="openSettings(); return false;">⚙️ Settings</a>
 </div>
 <div class="wrap">
 <div class="card" id="welcome">
@@ -247,6 +415,296 @@ async function tryBio(isSetup){
 setupLockUI();
 render();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+</script>
+
+<!-- BROTHERS KEEPER - ALL FEATURES UPDATE -->
+<div id="features" style="display:none">
+<h2>⚙️ My Features</h2>
+
+<h3>🔥 My Streak</h3>
+<p id="streakText">Loading streak...</p>
+
+<h3>⏰ Routine Task Alarm</h3>
+<p>Set time for your 1 task per day. Your chosen song will play.</p>
+<label>Task time: <input type="time" id="alarmTime"></label><br><br>
+<label>Your task: <input type="text" id="alarmTask" placeholder="e.g. 30 mins Python" style="width:90%"></label><br><br>
+<label>Choose alarm song from your phone: <input type="file" id="songFile" accept="audio/*"></label>
+<p id="songName">No song chosen yet - will use beep tone</p>
+<button class="primary" onclick="saveAlarm()">Save Alarm</button>
+<button onclick="testAlarm()">Test Sound 🔊</button>
+<button onclick="stopAlarm()">Stop Alarm ⏹️</button>
+<p id="alarmStatus"></p>
+
+<h3>📤 Export / Backup</h3>
+<button onclick="exportDiary()">Download My Diary Backup</button>
+
+<h3>🤝 Brother Check-in</h3>
+<p>Send your last Night Review to a brother on WhatsApp.</p>
+<button onclick="shareCheckin()">Share on WhatsApp</button>
+
+<h3>📖 My Diary - Edit / Delete</h3>
+<div id="diaryList"></div>
+</div>
+
+<script>
+let alarmSongURL = localStorage.getItem('bk_song_url') || '';
+let alarmAudio = null;
+
+// --- STREAK ---
+function calcStreak(){
+  let diary = JSON.parse(localStorage.getItem('bk_diary') || '[]');
+  // count days with no relapse from last entry backwards
+  let streak = 0;
+  for(let i=diary.length-1; i>=0; i--){
+    if((diary[i].text||'').toLowerCase().includes('relapse: no') || (diary[i].text||'').toLowerCase().includes('relapse: no')) streak++;
+    else if((diary[i].text||'').toLowerCase().includes('relapse')) break;
+    else streak++;
+  }
+  document.getElementById('streakText').innerHTML = '🔥 <b>'+streak+' days</b> - Keep going brother, no zero days!';
+}
+calcStreak();
+
+// --- ALARM + SONG ---
+document.getElementById('alarmTime').value = localStorage.getItem('bk_alarm_time') || '18:30';
+document.getElementById('alarmTask').value = localStorage.getItem('bk_alarm_task') || '';
+if(alarmSongURL) document.getElementById('songName').innerText = 'Song saved: ' + (localStorage.getItem('bk_song_name')||'your song');
+
+document.getElementById('songFile').addEventListener('change', function(e){
+  let f = e.target.files[0];
+  if(!f) return;
+  let reader = new FileReader();
+  reader.onload = function(){
+    localStorage.setItem('bk_song_url', reader.result);
+    localStorage.setItem('bk_song_name', f.name);
+    alarmSongURL = reader.result;
+    document.getElementById('songName').innerText = 'Song saved: ' + f.name;
+    alert('Song saved! It will play when alarm rings.');
+  };
+  reader.readAsDataURL(f);
+});
+
+function saveAlarm(){
+  let time = document.getElementById('alarmTime').value;
+  let task = document.getElementById('alarmTask').value;
+  localStorage.setItem('bk_alarm_time', time);
+  localStorage.setItem('bk_alarm_task', task);
+  document.getElementById('alarmStatus').innerText = 'Alarm set for ' + time + ' - Task: ' + task;
+  alert('Alarm saved for ' + time);
+  if(Notification && Notification.permission !== 'granted') Notification.requestPermission();
+}
+
+function playAlarmSound(){
+  stopAlarm();
+  if(alarmSongURL){
+    alarmAudio = new Audio(alarmSongURL);
+    alarmAudio.loop = true;
+    alarmAudio.play();
+  } else {
+    // beep tone if no song
+    let ctx = new (window.AudioContext||window.webkitAudioContext)();
+    let o = ctx.createOscillator(); o.connect(ctx.destination); o.start();
+    setTimeout(()=>o.stop(), 3000);
+  }
+  if(navigator.vibrate) navigator.vibrate([500,500,500,500]);
+  alert('⏰ TIME FOR YOUR TASK BROTHER!\n\nTask: ' + (localStorage.getItem('bk_alarm_task')||'Do your 1 task') + '\n\nNo zero days!');
+}
+function testAlarm(){ playAlarmSound(); }
+function stopAlarm(){ if(alarmAudio){ alarmAudio.pause(); alarmAudio=null; } }
+
+// Check every 30 seconds
+setInterval(()=>{
+  let setTime = localStorage.getItem('bk_alarm_time');
+  if(!setTime) return;
+  let now = new Date();
+  let cur = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  let last = localStorage.getItem('bk_last_alarm_day');
+  let today = now.toDateString();
+  if(cur === setTime && last !== today){
+    localStorage.setItem('bk_last_alarm_day', today);
+    playAlarmSound();
+  }
+}, 30000);
+
+// --- EXPORT ---
+function exportDiary(){
+  let data = localStorage.getItem('bk_diary') || 'No diary yet';
+  let blob = new Blob([data], {type:'text/plain'});
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'brothers-keeper-backup.txt';
+  a.click();
+  alert('Backup downloaded!');
+}
+
+// --- BROTHER CHECK-IN ---
+function shareCheckin(){
+  let diary = JSON.parse(localStorage.getItem('bk_diary') || '[]');
+  let last = diary.length ? diary[diary.length-1].text : 'I did my task today. Keeping going.';
+  let msg = encodeURIComponent("Brother Check-in from Brother's Keeper:\n\n" + last + "\n\nKeep me accountable brother 🙏");
+  window.open('https://wa.me/?text=' + msg, '_blank');
+}
+
+// --- EDIT / DELETE DIARY ---
+function renderDiary(){
+  let diary = JSON.parse(localStorage.getItem('bk_diary') || '[]');
+  let box = document.getElementById('diaryList');
+  if(!diary.length){ box.innerHTML = '<p>No diary yet.</p>'; return; }
+  box.innerHTML = diary.map((e,i)=>`
+    <div style="border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:8px">
+      <small>${e.date||''}</small>
+      <p>${(e.text||'').replace(/\n/g,'<br>')}</p>
+      <button onclick="editEntry(${i})">Edit</button>
+      <button onclick="deleteEntry(${i})">Delete</button>
+    </div>`).join('');
+}
+function editEntry(i){
+  let diary = JSON.parse(localStorage.getItem('bk_diary') || '[]');
+  let newText = prompt('Edit this entry:', diary[i].text);
+  if(newText !== null){ diary[i].text = newText; localStorage.setItem('bk_diary', JSON.stringify(diary)); renderDiary(); calcStreak(); }
+}
+function deleteEntry(i){
+  if(!confirm('Delete this entry?')) return;
+  let diary = JSON.parse(localStorage.getItem('bk_diary') || '[]');
+  diary.splice(i,1);
+  localStorage.setItem('bk_diary', JSON.stringify(diary));
+  renderDiary(); calcStreak();
+}
+renderDiary();
+</script>
+
+
+
+<script>
+function openSettings(){
+  var f = document.getElementById('features');
+  if(f){ f.style.display='block'; }
+  var w = document.getElementById('welcome'); if(w) w.style.display='none';
+  // Close YOUR menu - try all possible IDs
+  ['menu','bkMenu','sidebar','drawer','navMenu'].forEach(function(id){
+    var m=document.getElementById(id); if(m) m.style.display='none';
+  });
+  document.querySelectorAll('.menu, #menu, nav').forEach(function(m){ m.style.display='none'; });
+  if(f) f.scrollIntoView({behavior:'smooth'});
+  if(typeof renderDiary==='function') renderDiary();
+  if(typeof calcStreak==='function') calcStreak();
+}
+function closeRealMenu(){
+  var m=document.getElementById('menu'); if(m) m.style.display='none';
+  document.querySelectorAll('.menu').forEach(function(x){ x.style.display='none'; });
+}
+// Close menu when you tap ANY menu link
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a');
+  if(a && a.closest('#menu')){
+    setTimeout(closeRealMenu, 50);
+    // If going back to Welcome/Truth etc, hide Settings
+    if(!a.href.includes('#settings')){
+      var f=document.getElementById('features'); if(f) f.style.display='none';
+      var w=document.getElementById('welcome'); if(w) w.style.display='block';
+    }
+  }
+});
+// Close menu when you start scrolling
+window.addEventListener('scroll', function(){ closeRealMenu(); }, {passive:true});
+</script>
+
+<!-- BOOK PAGES SYSTEM - One page at a time -->
+<style>
+.bk-page{display:none}
+.bk-page.active{display:block}
+#bkBackBtn{display:none;position:fixed;bottom:16px;left:16px;right:16px;background:#000;color:#fff;border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:bold;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.4)}
+#bookCover{display:block}
+</style>
+<button id="bkBackBtn" onclick="goBackToCover()">⬅️ Back to Book Cover</button>
+<script>
+let bkCurrent = 'cover';
+// Mark all main sections as pages on load
+function bkInitPages(){
+  // All big cards / sections in the app
+  let sections = document.querySelectorAll('.card, section, div[id]');
+  sections.forEach(function(s){
+    if(s.id==='bookCover' || s.id==='bkMenu' || s.id==='bkTopBar' || s.closest('#bookCover')) return;
+    // Only treat sections that have a heading as a page
+    if(s.querySelector('h1,h2,h3') && s.id){
+      s.classList.add('bk-page');
+    }
+  });
+  // Hide features / diary etc initially - they are pages too
+  ['welcome','features'].forEach(function(id){
+    let el=document.getElementById(id);
+    if(el) el.classList.add('bk-page');
+  });
+  showOnly('bookCover');
+}
+function showOnly(id){
+  // Hide all pages
+  document.querySelectorAll('.bk-page').forEach(function(p){ p.classList.remove('active'); p.style.display='none'; });
+  // Hide welcome/features if they are not pages
+  ['welcome','features'].forEach(function(fid){
+    let e=document.getElementById(fid);
+    if(e && !e.classList.contains('bk-page')){ e.style.display='none'; }
+  });
+  if(id==='bookCover'){
+    document.getElementById('bookCover').style.display='block';
+    document.getElementById('bkBackBtn').style.display='none';
+    window.scrollTo({top:0});
+    bkCurrent='cover';
+    return;
+  }
+  // Show only requested page
+  let target = document.getElementById(id);
+  if(!target){
+    // Find by heading text
+    let map={truth:['TRUTH'], month1:['MONTH 1'], month2:['MONTH 2'], night:['NIGHT REVIEW'], weekly:['WEEKLY'], monthly:['MONTHLY'], diary:['My Diary'], welcome:['Welcome Brother']};
+    let keys = map[id]||[id];
+    let all = document.querySelectorAll('.card, section, div');
+    for(let el of all){
+      let h = el.querySelector('h2,h3');
+      if(h && keys.some(k=>h.textContent.toUpperCase().includes(k.toUpperCase()))){ target=el; break; }
+    }
+  }
+  if(target){
+    document.getElementById('bookCover').style.display='none';
+    target.classList.add('bk-page','active');
+    target.style.display='block';
+    document.getElementById('bkBackBtn').style.display='block';
+    window.scrollTo({top:0});
+    bkCurrent=id;
+  } else {
+    // Fallback: show welcome
+    showOnly('bookCover');
+  }
+}
+function goBackToCover(){ showOnly('bookCover'); }
+function openChapter(name){
+  var m=document.getElementById('menu'); if(m) m.style.display='none';
+  let map={welcome:'welcome', truth:'truth', month1:'month1', month2:'month2', night:'night', weekly:'weekly', monthly:'monthly', diary:'diary'};
+  let id = map[name] || name;
+  showOnly(id);
+  // Start healing sound on tap (allowed)
+  if(typeof toggleHeal==='function' && !healPlaying) toggleHeal();
+}
+// Override old openSettings to use page system
+function openSettings(){
+  var m=document.getElementById('menu'); if(m) m.style.display='none';
+  showOnly('features');
+  if(typeof renderDiary==='function') renderDiary();
+  if(typeof calcStreak==='function') calcStreak();
+}
+// Make menu items use page system too
+document.addEventListener('click', function(e){
+  let a = e.target.closest('a');
+  if(a && a.closest('#menu')){
+    let href = a.getAttribute('href')||'';
+    if(href.includes('#settings')){ e.preventDefault(); openSettings(); return; }
+    if(href.includes('#diary')){ e.preventDefault(); showOnly('diary'); return; }
+    // For Welcome / Truth etc - use hash as page id
+    let page = href.replace('#','');
+    if(page){ e.preventDefault(); showOnly(page); }
+  }
+});
+window.addEventListener('load', bkInitPages);
+setTimeout(bkInitPages, 800);
 </script>
 </body>
 </html>
