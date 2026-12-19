@@ -706,5 +706,39 @@ document.addEventListener('click', function(e){
 window.addEventListener('load', bkInitPages);
 setTimeout(bkInitPages, 800);
 </script>
+
+<!-- AUTO-UPDATE - bkAutoUpdate -->
+<div id="bkUpdateBanner" style="display:none;position:fixed;top:0;left:0;right:0;background:#FFD700;color:#000;padding:12px;text-align:center;z-index:10000;font-weight:bold">
+  🔄 New update available! <button onclick="bkDoUpdate()" style="background:#000;color:#fff;border:none;padding:8px 14px;border-radius:8px">Tap to Update</button>
+</div>
+<script>
+const BK_VERSION = 'v104';
+function bkDoUpdate(){
+  if('caches' in window){ caches.keys().then(function(names){ names.forEach(function(n){ caches.delete(n); }); }); }
+  if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(function(regs){ regs.forEach(function(r){ r.unregister(); }); }); }
+  localStorage.setItem('bk_version', BK_VERSION);
+  location.href = location.pathname + '?v=' + Date.now();
+}
+// Check for update every time app opens
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('controllerchange', function(){ location.reload(); });
+}
+// If stored version is older, show banner
+let savedVer = localStorage.getItem('bk_version');
+if(savedVer && savedVer !== BK_VERSION){
+  document.getElementById('bkUpdateBanner').style.display='block';
+} else {
+  localStorage.setItem('bk_version', BK_VERSION);
+}
+// Also check GitHub for new index.html version every 30 seconds
+setInterval(function(){
+  fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(html){
+    let m = html.match(/BK_VERSION\s*=\s*['"]([^'"]+)['"]/);
+    if(m && m[1] !== BK_VERSION){
+      document.getElementById('bkUpdateBanner').style.display='block';
+    }
+  }).catch(function(){});
+}, 30000);
+</script>
 </body>
 </html>
