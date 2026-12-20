@@ -61,6 +61,7 @@ button.primary{background:#111; color:#fff;}
     <div class="bookCard" onclick="openChapter('night')"><span>🌙</span><b>Night Review</b><br><small>Ch.4 - Daily</small></div>
     <div class="bookCard" onclick="openChapter('weekly')"><span>📅</span><b>Weekly Review</b><br><small>Ch.4 - Sunday</small></div>
     <div class="bookCard" onclick="openChapter('monthly')"><span>🔄</span><b>Monthly Check-in</b><br><small>Ch.5 - Long-term</small></div>
+    <div class="bookCard" onclick="openChapter('become')"><span>👑</span><b>BECOME THE MAN</b><br><small>11 Pillars - Ch.6</small></div>
     <div class="bookCard" onclick="openSettings()"><span>⚙️</span><b>Settings</b><br><small>Alarm • Streak • Diary</small></div>
   </div>
   <p style="font-size:12px;margin-top:14px">📖 Scroll down to read the Introduction, or tap a chapter above.</p>
@@ -202,6 +203,7 @@ document.addEventListener('click', function(e){
 <a href="#night">4. Night Review</a>
 <a href="#weekly">5. Weekly Review</a>
 <a href="#monthly">6. Monthly Check-in</a>
+<a href="#become">👑 Become The Man</a>
 <a href="#diary">📖 My Diary</a>
 <a href="#settings" onclick="openSettings(); return false;">⚙️ Settings</a>
 </div>
@@ -279,6 +281,58 @@ document.addEventListener('click', function(e){
 <textarea id="mo3" placeholder="If YES: My progress? Next month goal?"></textarea>
 <button class="primary" type="button" id="saveMonthly">Save Monthly</button>
 </div>
+<div class="card" id="become">
+<h2>👑 BECOME THE MAN YOU WANT</h2>
+<p><b>What you tolerate becomes your life.</b><br>Don't chase motivation. Build these 11 pillars, one day at a time. Check ✅ if you did it today.</p>
+
+<h3>1. Your Body / Energy</h3>
+<p class="small">Your body is your engine. Poor sleep, weak body = foggy mind, low drive.</p>
+<p>• Sleep 7-9h • Lift heavy 3-4x/week • Walk 7-10k steps • Real food • Cut alcohol + p*rn</p>
+<input id="b1" placeholder="Body today? ✅/❌ + what I did:">
+
+<h3>2. Your Mindset</h3>
+<p class="small">Victim says "life is unfair". Owner says "what can I control?" Setback = data, not proof.</p>
+<input id="b2" placeholder="Mindset today? Did I own it or blame?">
+
+<h3>3. Your Circle</h3>
+<p class="small">You become the average of the men you spend time with. Audit your circle. Cut dead weight, add builders.</p>
+<input id="b3" placeholder="Circle today? Who did I spend time with?">
+
+<h3>4. Your Feed / FYP</h3>
+<p class="small">Your feed is your curriculum. Unfollow gossip + girls + drama. Follow builders, skills, business.</p>
+<input id="b4" placeholder="Feed today? What did I feed my mind?">
+
+<h3>5. Your Sleep & Recovery</h3>
+<p class="small">Fixed wake time, dark cool room, phone OUTSIDE bedroom. No scrolling in bed.</p>
+<input id="b5" placeholder="Sleep last night? Wake time? Phone outside?">
+
+<h3>6. Your Daily Systems & Habits</h3>
+<p class="small">You don't rise to goals, you fall to systems. First hour + evening routine, every day.</p>
+<input id="b6" placeholder="Systems today? Morning + Night routine done?">
+
+<h3>7. Your Environment</h3>
+<p class="small">Room, desk, phone layout shapes you more than willpower. Clean room = clear mind.</p>
+<input id="b7" placeholder="Environment today? What did I clean / fix?">
+
+<h3>8. Your Skill Stack & Income</h3>
+<p class="small">Trading hours has a ceiling. Learn ONE high-income skill daily: sales, coding, copywriting, trade, negotiation.</p>
+<input id="b8" placeholder="Skill today? What did I learn / practise?">
+
+<h3>9. Your Food / Fuel</h3>
+<p class="small">Brain runs on what you eat. Whole foods, protein, healthy fats. Feed the machine.</p>
+<input id="b9" placeholder="Food today? Real food or junk?">
+
+<h3>10. Your Emotions & Self-Talk</h3>
+<p class="small">Pause. Name the feeling. Choose response. Self-command, not self-sabotage.</p>
+<input id="b10" placeholder="Emotions today? Did I pause or react?">
+
+<h3>11. Your Standards & Mission</h3>
+<p class="small">Mission bigger than your moods. Write your standards. Never break them for comfort.</p>
+<textarea id="b11" placeholder="My mission: / My standards I will not break:"></textarea>
+
+<button class="primary" type="button" id="saveBecome">Save Become The Man Check-In</button>
+<p class="small">Tip: Do this every night in Night Review. 11 checks = No Zero Days.</p>
+</div>
 <div class="card" id="diary">
 <h2>📖 My Diary - Private</h2>
 <div id="lockBox">
@@ -334,6 +388,7 @@ document.getElementById('saveM1').addEventListener('click', function(){ saveData
 document.getElementById('saveM2').addEventListener('click', function(){ saveData('MONTH 2 - CONSTRUCTION', 'Morning: '+v('m2a')+' | Night: '+v('m2b')+' | 1. '+v('m2c')+' 2. '+v('m2d')+' 3. '+v('m2e')); });
 document.getElementById('saveNight').addEventListener('click', function(){ saveData('NIGHT REVIEW', 'Task: '+v('n1')+' | Relapse: '+v('n2')+' | Cause/Win: '+v('n3')+' | Tomorrow: '+v('n4')); });
 document.getElementById('saveWeekly').addEventListener('click', function(){ saveData('WEEKLY REVIEW', 'Days: '+v('w1')+'/7 | Relapses: '+v('w2')+' | Worked: '+v('w3')+' | Failed: '+v('w4')+' | Fix: '+v('w5')); });
+document.getElementById('saveBecome').addEventListener('click', function(){ saveData('BECOME THE MAN', '1.Body: '+v('b1')+' | 2.Mindset: '+v('b2')+' | 3.Circle: '+v('b3')+' | 4.Feed: '+v('b4')+' | 5.Sleep: '+v('b5')+' | 6.Systems: '+v('b6')+' | 7.Env: '+v('b7')+' | 8.Skill: '+v('b8')+' | 9.Food: '+v('b9')+' | 10.Emotions: '+v('b10')+' | 11.Mission: '+v('b11')); });
 document.getElementById('saveMonthly').addEventListener('click', function(){ saveData('MONTHLY CHECK-IN', 'Helping? '+v('mo1')+' | Reason: '+v('mo2')+' | Progress: '+v('mo3')); });
 var lockType = '';
 function showSetup(type){
@@ -678,7 +733,7 @@ function showOnly(id){
 function goBackToCover(){ showOnly('bookCover'); }
 function openChapter(name){
   var m=document.getElementById('menu'); if(m) m.style.display='none';
-  let map={welcome:'welcome', truth:'truth', month1:'month1', month2:'month2', night:'night', weekly:'weekly', monthly:'monthly', diary:'diary'};
+  let map = {welcome:'welcome', truth:'truth', month1:'month1', month2:'month2', night:'night', weekly:'weekly', monthly:'monthly', diary:'diary', become:'become'};
   let id = map[name] || name;
   showOnly(id);
   // Start healing sound on tap (allowed)
